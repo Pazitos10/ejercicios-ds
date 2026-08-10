@@ -1,0 +1,26 @@
+
+def analizar_temperaturas(registros):
+
+    if not registros:
+        return "No hay registros de temperatura."
+
+    temperatura_maxima = max(registros) # Asi evaluo el valor max de una lista
+    temperatura_minima = min(registros) # Asi evaluo el valor min de una lista
+    temperatura_promedio = sum(registros) / len(registros) #Asi evaluo el promerio de una lista
+
+    return temperatura_maxima, temperatura_minima, temperatura_promedio
+
+
+if __name__ == "__main__":
+
+    registros = []
+
+    valor = 0 
+    print("Ingrese los valores que desee: (Ingrese -1 para detener el ingreso)")
+    while valor != -1:
+        valor = float(input("Ingrese un valor: "))
+        if valor != -1:
+            registros.append(valor)
+        else:
+            break
+    print("Segun los registros obtenidos de temperatura: ")
