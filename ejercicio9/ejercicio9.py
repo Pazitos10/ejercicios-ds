@@ -4,13 +4,13 @@ class CuentaBancaria :
         self.saldo = saldo 
 
     def depositar(self,monto):
-        if  monto < 0: 
+        if  monto <= 0: 
            print("El monto debe ser mayor a 0")
         else:
             self.saldo += monto
 
     def retirar(self,monto):
-        if  monto < 0: 
+        if  monto <= 0: 
             print("El monto debe ser mayor a 0")
         elif  monto > self.saldo:
             print("El monto supera el saldo")
