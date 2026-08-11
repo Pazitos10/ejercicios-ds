@@ -1,5 +1,3 @@
-import sys #paquete que permite acceder a argumentos de la línea de comandos
-
 if __name__ == "__main__":
     costo_pasaje = float(input("Ingrese el costo del pasaje: $ \n"))
     costo_alojamiento = float(input("Ingrese el costo del alojamiento por dia: $ \n"))
