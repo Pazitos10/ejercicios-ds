@@ -28,3 +28,5 @@ if __name__ == "__main__":
     #tipo inválido
     dispositivo3 = Dispositivo(id_dispotivos=456, tipo="invalid_type")
     print(dispositivo3)
+
+#Mostrar al profe y consultar
