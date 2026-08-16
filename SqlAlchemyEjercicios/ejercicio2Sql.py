@@ -6,6 +6,7 @@ foránea departamento_id.
 acceder a la lista de sus profesores.
 Insertar un par de registros de prueba y mostrarlos por consola
 """
+# Back_populetes sirve para decir que los correspondientes atributos representan los lados de la misma relación. 
 
 from sqlalchemy import String, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, Session, relationship
