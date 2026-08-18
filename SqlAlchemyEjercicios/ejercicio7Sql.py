@@ -1,15 +1,13 @@
 """
-Escribir consultas utilizando las herramientas de SQLAlchemy
-para resolver los siguientes reportes:
-● Listar todos los cursos que dicta un profesor específico
-usando join.
-● Obtener el promedio de calificaciones de un estudiante en
-particular utilizando funciones de agregación (func.avg).
-● Contar cuántos estudiantes hay inscriptos en cada curso
-(func.count).
+Transformar la tabla asociativa anterior para añadir los atributos
+fecha_inscripcion y calificacion_final.
+Modificar las relaciones en Estudiante y Curso utilizando
+secondary o mapeo directo para mantener la relación
+Many-to-Many enriquecida.
 """
 # Back_populetes sirve para decir que los correspondientes atributos representan los lados de la misma relación. 
-from sqlalchemy import String, DateTime, ForeignKey,Integer,select, func
+
+from sqlalchemy import String, DateTime, ForeignKey,Integer
 from sqlalchemy.orm import Mapped, mapped_column, Session, relationship
 from dataBaseConfig import Base, engine as Engine
 from datetime import datetime
@@ -58,12 +56,12 @@ class Estudiante(Base):
 class Inscripcion(Base):
     __tablename__ = "Inscripcion"
     #De la siguiente manera se puede hacer una tabla con clave primaria compuesta 
-    estudiante_id: Mapped[int] = mapped_column(ForeignKey("Estudiante.id"), primary_key=True)
+    estudiante_id: Mapped[int] = mapped_column(ForeignKey("Estudiante,id"), primary_key=True)
     curso_id: Mapped[int] = mapped_column(ForeignKey("Curso.id"),primary_key=True)
     # Se genera la relacion
     estudiante: Mapped["Estudiante"] = relationship(back_populates="inscripciones")
     curso: Mapped["Curso"] = relationship(back_populates="inscripciones")   
-    fecha_inscripcion: Mapped[DateTime] = mapped_column(DateTime)
+    fecha_inscripcion: Mapped[DateTime] = mapped_column(datetime)
     calificacion_final: Mapped[float] = mapped_column()
 
 Base.metadata.create_all(bind=Engine)
@@ -96,41 +94,35 @@ with Session(Engine) as session:
     clase6 = Clase(tema="Trabajo y energía",duracion_minutos=75,curso=curso2)
     session.add_all([clase1,clase2,clase3,clase4,clase5,clase6])
 
-    estudiante1 = Estudiante(nombre="Casandra",legajo=1001)
+    estudiante1 = Estudiante(nombre="Cristina",legajo=1001)
     estudiante2 = Estudiante(nombre="Juan",legajo=1002)
-    estudiante3 = Estudiante(nombre="Enzo",legajo=1003)
-    estudiante4 = Estudiante(nombre="Pedro",legajo=1004)
-    session.add_all([estudiante1,estudiante2,estudiante3,estudiante4])
+    session.add_all([estudiante1,estudiante2])
 
-    inscripcion1 = Inscripcion(estudiante=estudiante1,curso=curso1,fecha_inscripcion=datetime(2026, 8, 1),calificacion_final=9.0)
-    inscripcion2 = Inscripcion(estudiante=estudiante1,curso=curso2,fecha_inscripcion=datetime(2026, 8, 2),calificacion_final=8.0)
-    inscripcion3 = Inscripcion(estudiante=estudiante2,curso=curso1,fecha_inscripcion=datetime(2026, 8, 3),calificacion_final=7.0)
-    inscripcion4 = Inscripcion(estudiante=estudiante3,curso=curso1,fecha_inscripcion=datetime(2026, 8, 4),calificacion_final=10.0)
-    inscripcion5 = Inscripcion(estudiante=estudiante3,curso=curso2,fecha_inscripcion=datetime(2026, 8, 5),calificacion_final=9.0)
-    inscripcion6 = Inscripcion(estudiante=estudiante4,curso=curso2,fecha_inscripcion=datetime(2026, 8, 6),calificacion_final=6.0)
-    session.add_all([inscripcion1,inscripcion2,inscripcion3,inscripcion4,inscripcion5,inscripcion6])
+    inscripcion1 = Inscripcion(estudiante=estudiante1,curso=curso1)
+    inscripcion2 = Inscripcion(estudiante=estudiante1,curso=curso2)
+    inscripcion3 = Inscripcion(estudiante=estudiante2,curso=curso1)
+    session.add_all([inscripcion1,inscripcion2,inscripcion3])
 
     session.commit()
 
 
-if __name__ == "__main__":
-    with Session(Engine) as session:
-    #Listar todos los cursos que dicta un profesor específico usando join.
-        consulta = (select(Curso).join(Profesor).where(Profesor.id == 1))
+# if __name__ == "__main__":
+#     with Session(Engine) as session:
+#     #Mostrar las clases de un curso especifico: 
+#         curso = session.get(Curso, 1) # Obtener la info del curso con id 1
+#         print(f"Para el curso de {curso.titulo} tiene las clases: ")
+#         for clase in curso.clases:
+#             print(f"{clase.tema} - duracion: {clase.duracion_minutos}")
 
-        resultado = session.scalars(consulta).all()
-        for curso in resultado:
-            print(f"{curso.titulo}")
+#         #Para mostrar a todos los profesores
+#         profesores = session.query(Profesor).all()
+#         for profesor in profesores:
+#             print(f"ID: {profesor.id}, Nombre: {profesor.nombre}, Email: {profesor.email}, Fecha de Ingreso: {profesor.fecha_ingreso}, departamento: {profesor.departamento.nombre}")
 
-    #Obtener el promedio de calificaciones de un estudiante en particular utilizando funciones de agregación (func.avg).
-        consulta2 = (select(func.avg(Inscripcion.calificacion_final)).join(Estudiante).where(Estudiante.id == 1))
-
-        promedio = session.scalar(consulta2)
-        print(f"El promedio es de: {promedio}")
-
-    #Contar cuántos estudiantes hay inscriptos en cada curso (func.count).
-        consulta3 = (select(Curso.titulo,func.count(Inscripcion.estudiante_id)).join(Inscripcion).group_by(Curso.id))
-
-        resultados = session.execute(consulta3).all()
-        for titulo, cantidad in resultados:
-            print(f"{titulo}: {cantidad} estudiantes")
+#         #Para mostrar la lista de profesores por departamento
+#         departamentos = session.query(Departamento).all()
+#         for departamento in departamentos: 
+#             print(f"Los profesores en el {departamento.nombre} son: ")
+#             for profesor in departamento.profesores: 
+#                 print(f"ID: {profesor.id}, Nombre: {profesor.nombre}")
+        
