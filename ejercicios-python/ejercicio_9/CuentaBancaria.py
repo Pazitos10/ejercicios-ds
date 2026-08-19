@@ -18,18 +18,12 @@ class CuentaBancaria:
     def mostrar_info(self):
         print(f"titular: {self.titular}")     
         print(f"saldo: {self.saldo}")           
-      
-  
-
-
-
-
+    
 p1 = CuentaBancaria("pedro")
 
 print(p1.titular)
 print(p1.saldo)
 p1.depositar(20000)
 p1.retirar(15000)
-
 p1.mostrar_info()
 
