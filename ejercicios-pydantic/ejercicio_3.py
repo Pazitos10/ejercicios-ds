@@ -5,7 +5,7 @@ CoordenadaGPS = Annotated[float, Field (ge = -90.0, le = 90.0)]
 class Ubicacion(BaseModel):
     latitud: CoordenadaGPS
     longitud: CoordenadaGPS
-    etiqueta: Optional [str]
+    etiqueta: Optional [str] = None
 
 def main():
 
