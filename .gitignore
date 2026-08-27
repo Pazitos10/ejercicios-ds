@@ -324,3 +324,12 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/python,node,react
+
+# Historial local de editores
+.history/
+.lh/
+
+#base de datos
+*.db
+*.sqlite
+*.sqlite3
